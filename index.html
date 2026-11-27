@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gonzalo.zip</title>
+  <meta name="description" content="somewhere after midnight.">
+  <meta name="theme-color" content="#050506">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050506'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23e0382d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Fondo: pon tu foto como "car.png" en esta carpeta -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-img dim"></div>
+    <div class="bg-img lit"></div>
+    <div class="veil"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <div class="scan"></div>
+  </div>
+
+  <header class="corner top" id="top">
+    <a href="#inicio" class="brand">gonzalo.zip<b>.</b></a>
+    <div class="meta">
+      <a href="#posts" class="navlink">posts</a><i aria-hidden="true">|</i>
+      <a href="admin.html" class="navlink" aria-label="login de administrador">login</a><i aria-hidden="true">|</i>
+      <a id="temp" class="navlink" href="https://open-meteo.com/" target="_blank" rel="noopener" title="Ciudad de Buenos Aires · Open-Meteo" aria-label="Temperatura de la Ciudad de Buenos Aires · Open-Meteo">—°C</a><i aria-hidden="true">|</i>
+      <span id="clock">00:00</span>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <main class="center">
+      <h1 id="title" data-text="gonzalo.zip" aria-label="gonzalo.zip">gonzalo.zip</h1>
+      <span class="rule"></span>
+      <p class="sub">somewhere after midnight.</p>
+
+      <nav class="links">
+        <a href="https://www.instagram.com/gonzalop54/" target="_blank" rel="noopener">instagram</a><i>/</i>
+        <a href="https://open.spotify.com/user/gonzalop54" target="_blank" rel="noopener">spotify</a><i>/</i>
+        <a href="https://www.youtube.com/watch?v=f_WuRfuMXQw" target="_blank" rel="noopener">youtube</a><i>/</i>
+        <a href="https://steamcommunity.com/id/gonzalop544/" target="_blank" rel="noopener">steam</a>
+      </nav>
+
+      <button class="eq" id="eq" aria-label="animación de sonido" title="pausar / reanudar">
+        <span></span><span></span><span></span><span></span><span></span>
+      </button>
+    </main>
+
+    <footer class="corner bottom">
+      <span>bass is a feeling<b>.</b></span>
+      <a href="#posts" class="down">scroll<b>↓</b></a>
+      <span>keep the streets empty<b>.</b></span>
+    </footer>
+  </section>
+
+  <section class="posts" id="posts">
+    <div class="wrap">
+      <header class="posts-head reveal">
+        <h2>posts<b>.</b></h2>
+        <span id="count" class="count"></span>
+      </header>
+      <div id="list" class="list"></div>
+      <nav id="pager" class="pager" aria-label="paginación" hidden></nav>
+      <p id="empty" class="empty" hidden>todavía no hay nada por aquí.</p>
+    </div>
+    <footer class="end reveal">
+      <span>© <span id="year"></span> gonzalo.zip<b>.</b></span>
+      <a href="#inicio">volver arriba ↑</a>
+    </footer>
+  </section>
+
+  <!-- Ventana para leer un post -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-window">
+      <header class="m-bar">
+        <span class="m-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="m-path"><span id="m-date"></span> <em id="m-tag"></em></span>
+        <button class="m-close" data-close aria-label="cerrar" title="cerrar (Esc)">esc ✕</button>
+      </header>
+      <div class="m-scroll">
+        <h3 id="m-title"></h3>
+        <div id="m-body" class="m-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script src="posts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
