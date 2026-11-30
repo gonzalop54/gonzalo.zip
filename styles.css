@@ -208,3 +208,57 @@ body::after { content: ''; position: fixed; inset: 0; background: #000; z-index:
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .rule { width: 32px; }
 }
+
+/* ---------- Snake ---------- */
+#snake {
+  margin: auto;
+  width: min(400px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  padding: 16px;
+  border: 1px solid #333336;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: .75rem;
+}
+#snake::backdrop { background: rgba(2, 2, 3, .78); backdrop-filter: blur(7px); }
+body:has(#snake[open]) { overflow: hidden; }
+.snake-bar { display: flex; align-items: center; justify-content: space-between; }
+.snake-bar h2 { font-size: 1rem; font-weight: 400; letter-spacing: .2em; }
+.snake-score { margin: 10px 0; letter-spacing: .15em; }
+.snake-score output { color: var(--red); }
+#snake canvas { display: block; width: 100%; height: auto; border: 1px solid #333336; }
+#snake-status { margin: 10px 0; min-height: 1.5em; }
+#snake button {
+  padding: 6px 10px;
+  border: 1px solid #333336;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#snake button:hover, #snake button:focus-visible { border-color: var(--red); }
+.snake-directions { display: none; }
+@media (any-pointer: coarse) {
+  .snake-directions {
+    display: grid;
+    justify-content: center;
+    grid-template-columns: repeat(3, 44px);
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .snake-directions button { min-height: 44px; }
+  .snake-directions button:first-child { grid-column: 2; }
+  .snake-directions button:nth-child(2) { grid-column: 1; }
+}
+
+.snake-speed { display: inline-flex; align-items: center; gap: 8px; margin: 0 8px 8px 0; }
+#snake-speed {
+  padding: 6px;
+  border: 1px solid #333336;
+  background: var(--bg);
+  color: var(--fg);
+  color-scheme: dark;
+  font: inherit;
+}
+#snake-speed:focus-visible { outline: 1px solid var(--red); }

@@ -43,7 +43,8 @@
         <a href="https://www.instagram.com/gonzalop54/" target="_blank" rel="noopener">instagram</a><i>/</i>
         <a href="https://open.spotify.com/user/gonzalop54" target="_blank" rel="noopener">spotify</a><i>/</i>
         <a href="https://www.youtube.com/watch?v=f_WuRfuMXQw" target="_blank" rel="noopener">youtube</a><i>/</i>
-        <a href="https://steamcommunity.com/id/gonzalop544/" target="_blank" rel="noopener">steam</a>
+        <a href="https://steamcommunity.com/id/gonzalop544/" target="_blank" rel="noopener">steam</a><i aria-hidden="true">/</i>
+        <a href="#snake" id="snake-link" aria-haspopup="dialog">snake</a>
       </nav>
 
       <button class="eq" id="eq" aria-label="animación de sonido" title="pausar / reanudar">
@@ -90,6 +91,33 @@
     </div>
   </div>
 
+  <dialog id="snake" aria-labelledby="snake-title">
+    <header class="snake-bar">
+      <h2 id="snake-title">snake<b>.</b></h2>
+      <form method="dialog">
+        <button aria-label="Cerrar Snake">esc ×</button>
+      </form>
+    </header>
+    <div class="snake-score">puntos <output id="snake-score" aria-live="off">0</output></div>
+    <canvas width="360" height="360" role="img" aria-label="Tablero de Snake"></canvas>
+    <p id="snake-status" role="status">Flechas o WASD para moverte.</p>
+    <label class="snake-speed">velocidad
+      <select id="snake-speed">
+        <option value="310">lenta</option>
+        <option value="230" selected>normal</option>
+        <option value="160">rápida</option>
+      </select>
+    </label>
+    <button id="snake-play" autofocus>jugar</button>
+    <div class="snake-directions" aria-label="Controles de dirección">
+      <button type="button" data-direction="ArrowUp" aria-label="Arriba">↑</button>
+      <button type="button" data-direction="ArrowLeft" aria-label="Izquierda">←</button>
+      <button type="button" data-direction="ArrowDown" aria-label="Abajo">↓</button>
+      <button type="button" data-direction="ArrowRight" aria-label="Derecha">→</button>
+    </div>
+  </dialog>
+
+  <script src="snake.js"></script>
   <script src="supabase-config.js"></script>
   <script src="posts.js"></script>
   <script src="script.js"></script>
