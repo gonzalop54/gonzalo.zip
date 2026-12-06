@@ -1,97 +1,36 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>gonzalo.zip</title>
-  <meta name="description" content="somewhere after midnight.">
-  <meta name="theme-color" content="#050506">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050506'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23e0382d'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="somewhere after midnight.">
+<title>gonzalo.zip</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050506'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23e0382d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="after-midnight.css"><script src="snake.js" defer></script><script src="supabase-config.js" defer></script><script src="posts.js" defer></script><script src="after-midnight.js" defer></script>
 </head>
 <body>
-  <!-- Fondo: pon tu foto como "car.png" en esta carpeta -->
-  <div class="bg" aria-hidden="true">
-    <div class="bg-img dim"></div>
-    <div class="bg-img lit"></div>
-    <div class="veil"></div>
-    <div class="vignette"></div>
-    <div class="grain"></div>
-    <div class="scan"></div>
-  </div>
-
-  <header class="corner top" id="top">
-    <a href="#inicio" class="brand">gonzalo.zip<b>.</b></a>
-    <div class="meta">
-      <a href="#posts" class="navlink">posts</a><i aria-hidden="true">|</i>
-      <a href="admin.html" class="navlink" aria-label="login de administrador">login</a><i aria-hidden="true">|</i>
-      <a id="temp" class="navlink" href="https://open-meteo.com/" target="_blank" rel="noopener" title="Ciudad de Buenos Aires · Open-Meteo" aria-label="Temperatura de la Ciudad de Buenos Aires · Open-Meteo">—°C</a><i aria-hidden="true">|</i>
-      <span id="clock">00:00</span>
-    </div>
-  </header>
-
-  <section class="hero" id="inicio">
-    <main class="center">
-      <h1 id="title" data-text="gonzalo.zip" aria-label="gonzalo.zip">gonzalo.zip</h1>
-      <span class="rule"></span>
-      <p class="sub">somewhere after midnight.</p>
-
-      <nav class="links">
-        <a href="https://www.instagram.com/gonzalop54/" target="_blank" rel="noopener">instagram</a><i>/</i>
-        <a href="https://open.spotify.com/user/gonzalop54" target="_blank" rel="noopener">spotify</a><i>/</i>
-        <a href="https://www.youtube.com/watch?v=f_WuRfuMXQw" target="_blank" rel="noopener">youtube</a><i>/</i>
-        <a href="https://steamcommunity.com/id/gonzalop544/" target="_blank" rel="noopener">steam</a><i aria-hidden="true">/</i>
-        <a href="#snake" id="snake-link" aria-haspopup="dialog">snake</a>
-      </nav>
-
-      <button class="eq" id="eq" aria-label="animación de sonido" title="pausar / reanudar">
-        <span></span><span></span><span></span><span></span><span></span>
-      </button>
-    </main>
-
-    <footer class="corner bottom">
-      <span>bass is a feeling<b>.</b></span>
-      <a href="#posts" class="down">scroll<b>↓</b></a>
-      <span>keep the streets empty<b>.</b></span>
-    </footer>
-  </section>
-
-  <section class="posts" id="posts">
-    <div class="wrap">
-      <header class="posts-head reveal">
-        <h2>posts<b>.</b></h2>
-        <span id="count" class="count"></span>
-      </header>
-      <div id="list" class="list"></div>
-      <nav id="pager" class="pager" aria-label="paginación" hidden></nav>
-      <p id="empty" class="empty" hidden>todavía no hay nada por aquí.</p>
-    </div>
-    <footer class="end reveal">
-      <span>© <span id="year"></span> gonzalo.zip<b>.</b></span>
-      <a href="#inicio">volver arriba ↑</a>
-    </footer>
-  </section>
-
-  <!-- Ventana para leer un post -->
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-window">
-      <header class="m-bar">
-        <span class="m-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="m-path"><span id="m-date"></span> <em id="m-tag"></em></span>
-        <button class="m-close" data-close aria-label="cerrar" title="cerrar (Esc)">esc ✕</button>
-      </header>
-      <div class="m-scroll">
-        <h3 id="m-title"></h3>
-        <div id="m-body" class="m-body"></div>
-      </div>
-    </div>
-  </div>
-
-  <dialog id="snake" aria-labelledby="snake-title">
+<header class="top"><a class="brand" href="#inicio">gonzalo<span>.zip</span></a><nav aria-label="Secciones"><a href="#posts">Bitácora</a><a href="#snake" id="snake-link" aria-haspopup="dialog">Arcade</a><a href="admin.html" aria-label="Login de administrador">Login</a></nav><div class="clock"><span>BUENOS AIRES</span><a id="temp" href="https://open-meteo.com/" target="_blank" rel="noopener" aria-label="Temperatura de Buenos Aires">—°C</a><time id="time">--:--</time></div></header>
+<main id="inicio">
+<section class="hero" aria-labelledby="title">
+<div class="image" aria-hidden="true"></div>
+<div class="hero-inner"><div class="intro">
+<p class="tag"><span></span> AFTER MIDNIGHT</p>
+<h1 id="title">gonzalo<span>.zip</span></h1>
+<p class="sub">somewhere after midnight.</p>
+<div class="actions"><a class="button primary" href="#posts">Abrir bitácora</a><button class="button" id="radio" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="radio-label">Encender radio</span></button></div>
+<p id="radio-status" class="sr" aria-live="polite"></p>
+<audio id="audio" preload="none" loop src="fondo.mp3"></audio>
+</div>
+<div class="dashboard"><p>keep the streets empty.</p><nav aria-label="Redes"><a href="https://www.instagram.com/gonzalop54/">Instagram</a><a href="https://open.spotify.com/user/gonzalop54">Spotify</a><a href="https://www.youtube.com/watch?v=f_WuRfuMXQw">YouTube</a><a href="https://steamcommunity.com/id/gonzalop544/">Steam</a></nav></div>
+</div></section>
+<section id="posts" class="section" aria-labelledby="journal-title">
+<div class="section-head"><div><p class="tag">EL DIARIO DEL SITIO</p><h2 id="journal-title" tabindex="-1">bitácora<span>.</span></h2></div><span class="journal-count" id="journal-count"></span></div>
+<ol class="journal" id="journal" aria-busy="true"></ol>
+<p class="journal-empty" id="journal-status" role="status">Cargando entradas…</p>
+<nav class="pagination" id="pagination" aria-label="Páginas de la bitácora" hidden><button class="button" id="previous-posts">Anterior</button><span id="page-count" aria-live="polite"></span><button class="button" id="next-posts">Siguiente</button></nav>
+</section>
+</main>
+<footer class="bottom"><span>© <span id="year"></span> gonzalo.zip</span><a href="#inicio">Volver arriba</a></footer>
+<dialog id="snake" aria-labelledby="snake-title">
     <header class="snake-bar">
       <h2 id="snake-title">snake<b>.</b></h2>
       <form method="dialog">
@@ -116,10 +55,4 @@
       <button type="button" data-direction="ArrowRight" aria-label="Derecha">→</button>
     </div>
   </dialog>
-
-  <script src="snake.js"></script>
-  <script src="supabase-config.js"></script>
-  <script src="posts.js"></script>
-  <script src="script.js"></script>
-</body>
-</html>
+</body></html>
