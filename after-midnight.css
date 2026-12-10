@@ -88,4 +88,3 @@ body:has(#snake[open]) { overflow: hidden; }
 .journal-count,.journal-empty{color:var(--dim);font:.85rem var(--mono)}
 .journal-empty{padding:14px 0}.entry-body p+p{margin-top:.85em}.top .clock #temp{color:var(--dim)}
 @media(max-width:390px){.top{gap:9px;padding-inline:12px}.top nav{gap:9px;font-size:.8rem}.clock{gap:7px;font-size:.7rem}.clock #temp{display:none}}
-.radio-credit{color:#c0bdc1;font-size:.875rem;margin:1rem 0 0;line-height:1.6}.radio-credit a{color:#eee;text-decoration:underline;text-underline-offset:.25em}.radio-credit a:hover{color:#ff7167}
