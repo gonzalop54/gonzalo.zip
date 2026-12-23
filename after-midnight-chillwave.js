@@ -29,10 +29,7 @@
     if (countVisit) {
       try { sessionStorage.setItem(sessionKey, '1'); } catch (_) {}
     }
-    const number = document.createElement('span');
-    number.id = 'visit-count';
-    number.textContent = ' ' + new Intl.NumberFormat('es-AR').format(total);
-    footer.appendChild(number);
+    footer.appendChild(document.createTextNode(' ' + new Intl.NumberFormat('es-AR').format(total)));
   } catch (_) {
     // The rest of the site remains usable if the counter is unavailable.
   } finally {
