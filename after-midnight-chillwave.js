@@ -37,7 +37,13 @@
     if (!response.ok) return;
     const total = await response.json();
     if (typeof total !== 'number' || !Number.isSafeInteger(total) || total < 0) return;
-    footer.appendChild(document.createTextNode(' ' + new Intl.NumberFormat('es-AR').format(total)));
+    const number = document.createElement('span');
+    number.id = 'visit-count';
+    number.style.font = 'inherit';
+    number.style.color = '#35373c';
+    number.textContent = new Intl.NumberFormat('es-AR').format(total);
+    footer.appendChild(document.createTextNode(' '));
+    footer.appendChild(number);
   } catch (_) {
     // The rest of the site remains usable if the counter is unavailable.
   } finally {
